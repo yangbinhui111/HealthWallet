@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthWallet — Track Wellness, Live Better</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #ffffff;
+            color: #1d1d1f;
+            line-height: 1.47059;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 52px;
+            background: rgba(255, 255, 255, 0.72);
+            backdrop-filter: saturate(180%) blur(20px);
+            -webkit-backdrop-filter: saturate(180%) blur(20px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .nav-content {
+            width: 100%;
+            max-width: 1024px;
+            padding: 0 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo {
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: #1d1d1f;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #1d1d1f;
+            font-size: 12px;
+            opacity: 0.8;
+            transition: opacity 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            opacity: 1;
+        }
+
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #1d1d1f;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 120px 24px 80px;
+            background-color: #ffffff;
+        }
+
+        .hero h1 {
+            font-size: 96px;
+            font-weight: 700;
+            letter-spacing: -0.05em;
+            line-height: 1.05;
+            margin-bottom: 24px;
+            color: #1d1d1f;
+        }
+
+        .hero p {
+            font-size: 28px;
+            font-weight: 400;
+            letter-spacing: -0.02em;
+            max-width: 680px;
+            color: #1d1d1f;
+            opacity: 0.85;
+            margin-bottom: 40px;
+        }
+
+        .hero-badge {
+            font-size: 17px;
+            font-weight: 600;
+            color: #1d1d1f;
+            opacity: 0.6;
+            margin-bottom: 16px;
+        }
+
+        /* Section */
+        .section {
+            padding: 120px 24px;
+            text-align: center;
+        }
+
+        .section-alt {
+            background-color: #f5f5f7;
+        }
+
+        .section h2 {
+            font-size: 56px;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            margin-bottom: 24px;
+            color: #1d1d1f;
+        }
+
+        .section-subtitle {
+            font-size: 21px;
+            max-width: 600px;
+            margin: 0 auto 60px;
+            color: #1d1d1f;
+            opacity: 0.8;
+        }
+
+        /* Features Grid */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            max-width: 1024px;
+            margin: 0 auto;
+        }
+
+        .feature {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 48px 32px;
+            text-align: left;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+        }
+
+        .feature h3 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #1d1d1f;
+        }
+
+        .feature p {
+            font-size: 17px;
+            color: #1d1d1f;
+            opacity: 0.75;
+            line-height: 1.5;
+        }
+
+        /* CTA */
+        .cta-section {
+            padding: 120px 24px;
+            text-align: center;
+            background-color: #1d1d1f;
+            color: #ffffff;
+        }
+
+        .cta-section h2 {
+            font-size: 56px;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            margin-bottom: 24px;
+            color: #ffffff;
+        }
+
+        .cta-section p {
+            font-size: 21px;
+            opacity: 0.85;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px 24px;
+            text-align: center;
+            background-color: #f5f5f7;
+            font-size: 12px;
+            color: #1d1d1f;
+            opacity: 0.6;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .nav-toggle {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 48px;
+            }
+
+            .hero p {
+                font-size: 21px;
+            }
+
+            .section h2,
+            .cta-section h2 {
+                font-size: 36px;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-content">
+            <div class="nav-logo">HealthWallet</div>
+            <ul class="nav-links">
+                <li><a href="#features">Features</a></li>
+                <li><a href="#insights">Insights</a></li>
+                <li><a href="#privacy">Privacy</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="nav-toggle">☰</button>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-badge">Introducing HealthWallet</div>
+        <h1>Track wellness.<br>Live better.</h1>
+        <p>The first app that connects your health data with your spending habits, helping you invest in a healthier life.</p>
+    </section>
+
+    <section class="section" id="features">
+        <h2>Everything in one place.</h2>
+        <p class="section-subtitle">Health and finance, finally speaking the same language.</p>
+        <div class="features">
+            <div class="feature">
+                <h3>Health Dashboard</h3>
+                <p>Sync with Apple Health to see your steps, sleep, heart rate, and energy in one clean dashboard.</p>
+            </div>
+            <div class="feature">
+                <h3>Smart Budgeting</h3>
+                <p>Track wellness spending by category. Set monthly budgets for fitness, nutrition, medical care, and more.</p>
+            </div>
+            <div class="feature">
+                <h3>Goal Tracking</h3>
+                <p>Set health and financial goals together. Watch your progress and build habits that last.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-alt" id="insights">
+        <h2>Insights that matter.</h2>
+        <p class="section-subtitle">Discover how your wellness spending impacts your health score over time.</p>
+        <div class="features">
+            <div class="feature">
+                <h3>Correlation View</h3>
+                <p>See the relationship between your health investments and your actual well-being trends.</p>
+            </div>
+            <div class="feature">
+                <h3>Spending Reports</h3>
+                <p>Export monthly reports as PDF or CSV. Keep your records organized and accessible.</p>
+            </div>
+            <div class="feature">
+                <h3>Smart Reminders</h3>
+                <p>Get gentle nudges for budgets, habits, and upcoming bills — all without leaving the app.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section" id="privacy">
+        <h2>Your data stays yours.</h2>
+        <p>HealthWallet stores your core data locally on your device. No ads, no trackers, no compromises. Optional iCloud backup keeps everything in your private cloud.</p>
+    </section>
+
+    <footer id="contact">
+        <p>© 2026 HealthWallet. All rights reserved. | support@healthwallet.app</p>
+    </footer>
+</body>
+</html>
